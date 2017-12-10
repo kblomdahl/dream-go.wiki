@@ -24,7 +24,23 @@ test util::f16::tests::convert_to_fp16_f32   ... bench:           0 ns/iter (+/-
 ```
 
 ### `cargo run --release -- --self-play 5`
-Lost :'(
+```
+$ time cargo run --release -- --self-play 5 > self_play.sgf 
+   Compiling bitflags v0.4.0
+   Compiling unicode-width v0.1.4
+   Compiling encode_unicode v0.1.3
+   Compiling nix v0.5.1
+   Compiling rustyline v1.0.0
+   Compiling dream_go v0.3.0 (file:///home/kalle/Documents/Code/dream-go)
+    Finished release [optimized] target(s) in 13.92 secs
+     Running `target/release/dream_go --self-play 5`
+
+real	14m21,897s
+user	18m6,790s
+sys	2m28,044s
+$ ls -lh self_play.sgf 
+-rw-r--r-- 1 kalle kalle 796K dec 10 12:51 self_play.sgf
+```
 
 ## NVIDIA TESLA V100 (`p3.2xlarge`)
 All these tests were ran using the convolution algorithm **WinogradNonFused**.
@@ -47,7 +63,7 @@ test nn::tests::batch_size_32                ... bench:   9,695,817 ns/iter (+/-
 
 ### `cargo run --release -- --self-play 5`
 ```
-ubuntu@ip-172-31-81-233:~/dream-go$ time cargo run --release -- --self-play 5 > self_play.sgf
+$ time cargo run --release -- --self-play 5 > self_play.sgf
    Compiling dream_go v0.3.0 (file:///home/ubuntu/dream-go)
     Finished release [optimized] target(s) in 15.2 secs
      Running `target/release/dream_go --self-play 5`
@@ -55,7 +71,7 @@ ubuntu@ip-172-31-81-233:~/dream-go$ time cargo run --release -- --self-play 5 > 
 real	9m1.927s
 user	14m37.220s
 sys	1m38.332s
-ubuntu@ip-172-31-81-233:~/dream-go$ ls -lh self_play.sgf 
+$ ls -lh self_play.sgf 
 -rw-rw-r-- 1 ubuntu ubuntu 750K Dec  9 01:08 self_play.sgf
 ```
 
@@ -106,7 +122,7 @@ test util::f16::tests::convert_to_fp16_f32   ... bench:           0 ns/iter (+/-
 
 ### `cargo run --release -- --self-play 5`
 ```
-ubuntu@ip-172-31-81-233:~/dream-go$ time cargo run --release -- --self-play 5 > self_play_2.sgf
+$ time cargo run --release -- --self-play 5 > self_play_2.sgf
    Compiling dream_go v0.3.0 (file:///home/ubuntu/dream-go)
     Finished release [optimized] target(s) in 1.70 secs
      Running `target/release/dream_go --self-play 5`
