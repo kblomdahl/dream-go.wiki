@@ -22,3 +22,5 @@ $ python tools/referee.py 20 "./dist/dg-128" "./dist/dg-256" > puct_128_vs_puct_
 2. ./dist/dg-256    48% - 62%            -                    
 1. ./dist/dg-128    -                    38% - 52%            
 ```
+
+Looking at the exact games the final score was 11-10 in favour of _128_ (which contradict the output from the referee). This means any difference between the two networks are within the margin for error and we do not have to worry about playing strength at this point in time.
