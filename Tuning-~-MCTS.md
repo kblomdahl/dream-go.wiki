@@ -13,5 +13,24 @@ To be able to determine whether a parameter configuration is better than some ot
 * [Leela 0.11.0](https://www.sjeng.org/leela.html) - With OpenCL support and a playout limit of _5000_.
 * [Pachi 11.0](https://github.com/pasky/pachi) - With UCT engine and a simulation limit of _10000_.
 
+### GNU Go 3.4
+```
+Not yet done
+```
+
+### Leela 0.11.0
+```
+Not yet done
+```
+
+### Pachi 11.0
+```
+Not yet done
+```
+
 ## Verification
-To verify any change in strength we will play against _Dream Go v0.4.0_, which is the engine pre-tuning.
+To verify any change in strength we will play against _Dream Go v0.4.0_.
+
+```
+Not yet done
+```
