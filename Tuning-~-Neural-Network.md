@@ -11,7 +11,7 @@ Decreasing the number of channels give roughly a _2x_ to _4x_ speed-up, but shou
 There are a few flaws in this approach:
 
 1. The two network were trained on slightly different data-sets (about 30% different), so any change in playing strength could be attributed to different training data.
-2. The _128_ network was trained for approximately _140k_ steps with a batch size of _512_, the _256_ network was trained for approximately _240k_ steps with a batch size of _256_. This gives aa advantage to the _128_ network in terms of *per weight training* (whatever that means).
+2. The _128_ network was trained for approximately _140k_ steps with a batch size of _512_, the _256_ network was trained for approximately _240k_ steps with a batch size of _256_. This gives an advantage to the _128_ network in terms of *per weight training* (whatever that means).
 
 ```
 $ python tools/referee.py 20 "./dist/dg-128" "./dist/dg-256" > puct_128_vs_puct_256.sgf 
