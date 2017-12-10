@@ -27,8 +27,6 @@ Looking at the exact games the final score was 11-9 in favour of _128_ (which co
 
 Next we will look at the performance difference between the _128_ and _256_ channel networks by playing five self-play games and then normalizing by the file size of the SGF files. This is a bit sloppy, since we would prefer to normalize by the number of moves, but is close enough.
 
-As can be observed from the above example, and the benchmarks below, dropping the number of channels from _256_ to _128_ gives about a 3x speed-up with no observable loss of strength.
-
 ### Self-play `128`
 ```
 $ time dist/dg-128 --self-play 5 > self_play_128.sgf
@@ -54,3 +52,7 @@ $ ls -lh self_play_256.sgf
 ```
 
 Normalized real time is: _13.3 / 484 = 0.0274793388_
+
+### Conclusion
+
+As can be observed from the above examples and the benchmarks dropping the number of channels from _256_ to _128_ gives about a 3x speed-up with no observable loss of strength.
