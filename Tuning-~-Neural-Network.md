@@ -1,4 +1,4 @@
-# Dream Go v0.4.0
+# Version 0.4.0
 Up to and including release v0.4.0 _Dream Go_ was used 20 blocks, and 256 channels in its neural network.
 
 ## `128` vs `256` channels
