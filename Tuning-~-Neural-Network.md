@@ -24,3 +24,33 @@ $ python tools/referee.py 20 "./dist/dg-128" "./dist/dg-256" > puct_128_vs_puct_
 ```
 
 Looking at the exact games the final score was 11-9 in favour of _128_ (which contradict the output from the referee). This means any difference between the two networks are within the margin for error and we do not have to worry about playing strength at this point in time.
+
+Next we will look at the performance difference between the _128_ and _256_ channel networks by playing five self-play games and then normalizing by the file size of the SGF files. This is a bit sloppy, since we would prefer to normalize by the number of moves, but is close enough.
+
+As can be observed from the above example, and the benchmarks below, dropping the number of channels from _256_ to _128_ gives about a 3x speed-up with no observable loss of strength.
+
+### Self-play `128`
+```
+$ time dist/dg-128 --self-play 5 > self_play_128.sgf
+
+real	6m15,664s
+user	14m30,809s
+sys	1m10,074s
+$ ls -lh self_play_128.sgf 
+-rw-r--r-- 1 kalle kalle 663K dec 10 18:05 self_play_128.sgf
+```
+
+Normalized real time is: _6.25 / 663 = 0.00942684766_
+
+### Self-play `256`
+```
+$ time dist/dg-256 --self-play 5 > self_play_256.sgf
+
+real	13m21,901s
+user	18m5,763s
+sys	2m14,242s
+$ ls -lh self_play_256.sgf 
+-rw-r--r-- 1 kalle kalle 484K dec 10 18:21 self_play_256.sgf
+```
+
+Normalized real time is: _13.3 / 484 = 0.0274793388_
