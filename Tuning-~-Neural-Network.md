@@ -14,5 +14,11 @@ There are a few flaws in this approach:
 2. The _128_ network was trained for approximately _140k_ steps with a batch size of _512_, the _256_ network was trained for approximately _240k_ steps with a batch size of _256_. This gives aa advantage to the _128_ network in terms of *per weight training* (whatever that means).
 
 ```
-Results are current cooking
+$ python tools/referee.py 20 "./dist/dg-128" "./dist/dg-256" > puct_128_vs_puct_256.sgf 
+# Played 20 games between all engines, outputting the confidence
+# interval for each engine winning against every other engine.
+
+                    vs 1. ./dist/dg-128  vs 2. ./dist/dg-256  
+2. ./dist/dg-256    48% - 62%            -                    
+1. ./dist/dg-128    -                    38% - 52%            
 ```
