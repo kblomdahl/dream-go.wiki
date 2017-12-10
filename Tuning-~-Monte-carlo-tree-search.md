@@ -9,7 +9,7 @@ In version 0.4.0 these two are based on _best guess_ and some internal testing. 
 ## Opponents
 To be able to determine whether a parameter configuration is better than some other configuration we need some opponents so that we can measure the win rate. These opponents needs to be of appropriate strength so that _only_ parameter tuning can make some difference. The chosen opponents for some first attempt is:
 
-* (GNU Go 3.4)[http://www.gnu.org/software/gnugo/] - As control, it should always lose.
-* (Leela 0.11.0)[https://www.sjeng.org/leela.html] - With OpenCL support and a playout limit of _10000_.
-* (Pachi 11.0)[https://github.com/pasky/pachi] - With UCT engine and a simulation limit of _10000_.
-* (Dream Go 0.4.0)[https://github.com/Chicoryn/dream-go] - Is this a good idea?
+* [GNU Go 3.4](http://www.gnu.org/software/gnugo/) - As control, it should always lose.
+* [Leela 0.11.0](https://www.sjeng.org/leela.html) - With OpenCL support and a playout limit of _10000_.
+* [Pachi 11.0](https://github.com/pasky/pachi) - With UCT engine and a simulation limit of _10000_.
+* [Dream Go 0.4.0](https://github.com/Chicoryn/dream-go) - Is this a good idea?
