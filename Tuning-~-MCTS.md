@@ -15,7 +15,7 @@ To be able to determine whether a parameter configuration is better than some ot
 
 ### GNU Go 3.4
 ```
-Not yet done
+Data was lost :'(
 ```
 
 ### Leela 0.11.0
@@ -734,12 +734,24 @@ Not yet done
 
 ### Pachi 11.0
 ```
-Not yet done
+Data was lost :'(
 ```
 
 ## Verification
-To verify any change in strength we will play against _Dream Go v0.4.0_.
+To verify any change in strength we will play against _Dream Go v0.4.0_. There are three changed between these two versions:
+
+1. Decrease the number of channels from _256_ to _128_, this resulted in no change in strength.
+2. Fix to the monte carlo search to accurately follow the UCT value instead of forcing diversity. This resulted a 64% win rate over the previous version.
+3. Changed the _PUCT constant_ to _2.23822_ and the _RAVE bias_ to _0.4_.
+
+If the tweaks had no effect then we should expect a win rate of 64%, which is within the confidence interval of our win rate *after* the tweaks. So the tweaks either had only a small effect or none. However since the effect is not negative, we are keeping them.
 
 ```
-Not yet done
+$ python tools/referee.py 10 ./dist/dg-128 ./dist/dg-256 > 128_vs_256.sgf
+# Played 10 games between all engines, outputting the confidence
+# interval for each engine winning against every other engine.
+
+                    vs 1. ./dist/dg-128  vs 2. ./dist/dg-256  
+1. ./dist/dg-128    -                    61% - 78%            
+2. ./dist/dg-256    22% - 39%            -                    
 ```
