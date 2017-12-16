@@ -73,11 +73,55 @@ To this effect some hybrid between these two approaches are probably desirable, 
 * One can more easily regulate the impact of the program on the users system without any loss in parallelism.
 
 ### Batch size equals to the number of threads
-This is the result of a playoff between two version of the program.
+This is the result of a playoff between different versions of the program. The expected result is that they are all hovering around 50% win rate.
 
-* `dg-cafeb18e` - `num_threads = 16`,  `batch size = 8`
-* `dg` - `num_threads = 16`,  `batch size = 16`
+* `dg-16-8` - `num_threads = 16`,  `batch size = 8`
+* `dg-16-16` - `num_threads = 16`,  `batch size = 16`
+* `dg-64-16` - `num_threads = 64`,  `batch size = 16`
+* `dg-64-32` - `num_threads = 64`,  `batch size = 32`
+
+As can be observed from the benchmarks, there is a minimal performance improvement beyond a batch size of 16 (may be platform specific). But it seems beneficial to increase the default number of threads to 64 and the batch size to 16 as the change in playing strength is (not yet determined).
 
 ```
 Cooking at the moment
 ```
+
+### Benchmark `NUM_THREADS=16` `BATCH_SIZE=8`
+```
+real	6m13,626s
+user	13m18,485s
+sys	0m59,207s
+-rw-r--r-- 1 kalle kalle 554K dec 16 19:51 t.sgf
+```
+
+Benchmark result is 0,01122142
+
+### Benchmark `NUM_THREADS=16` `BATCH_SIZE=16`
+```
+real	5m40,573s
+user	14m33,657s
+sys	0m57,821s
+-rw-r--r-- 1 kalle kalle 534K dec 16 19:45 t.sgf
+```
+
+Benchmark result is 0.0106
+
+### Benchmark `NUM_THREADS=64` `BATCH_SIZE=16`
+```
+real	8m23,176s
+user	21m43,256s
+sys	1m41,127s
+-rw-r--r-- 1 kalle kalle 834K dec 16 20:00 t.sgf
+```
+
+Benchmark result is 0.010051958
+
+### Benchmark `NUM_THREADS=64` `BATCH_SIZE=32`
+```
+real	6m1,256s
+user	15m42,888s
+sys	1m11,523s
+-rw-r--r-- 1 kalle kalle 577K dec 16 20:06 t.sgf
+```
+
+Benchmark result is 0.010427499
