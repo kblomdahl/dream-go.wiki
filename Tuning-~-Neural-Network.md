@@ -56,3 +56,28 @@ Normalized real time is: _13.3 / 484 = 0.0274793388_
 ### Conclusion
 
 As can be observed from the above examples and the benchmarks dropping the number of channels from _256_ to _128_ gives about a 3x speed-up with no observable loss of strength.
+
+## Infinite batch size
+The monte carlo tree search evaluate the neural network in batch sizes up-to 8 as indicated by the _DeepMind_ paper. However this number seems a bit arbitrary, and since the neural network is the bottleneck of the search it might be better to use a bigger batch size. To this effect we test running with a batch size equal to the number of threads used (_16_ on my machine).
+
+Changing the batch size could have two effects:
+
+* Runtime performance, since the GPU is more saturated with a larger batch size.
+* Play strength, since this may affect which nodes the MCTS pick for evaluation. However the theory is that since the bottleneck was the neural network evaluation anyway, all threads finished in-between each evaluation anyway.
+
+If this initial experiments proves to be true, then one could change the monte carlo search algorithm to use [green threads](https://en.wikipedia.org/wiki/Green_threads) to gather all moves in the search tree that can be evaluation in parallel instead of artificially limiting ourselves to some constant. The issue with this approach would be that you might end up with a serial `Search -> Evaluate -> Search -> ...` loop instead of performing both in parallel.
+
+To this effect some hybrid between these two approaches are probably desirable, where you use some number of green threads per real thread, say _4_, and use a larger batch size with the observation that most of the time the neural network works as I/O, to which this style of implementation has historically been applied to great effect. The choice of green threads instead of standard POSIX threads also needs to be investigated, but there are two reasons as for why I am afraid of using POSIX threads:
+
+* Contention between spin-locks during probes into the monte carlo search tree, if a POSIX threads context-switch while holding a spin-lock.
+* One can more easily regulate the impact of the program on the users system without any loss in parallelism.
+
+### Batch size equals to the number of threads
+This is the result of a playoff between two version of the program.
+
+* `dg-cafeb18e` - `num_threads = 16`,  `batch size = 8`
+* `dg` - `num_threads = 16`,  `batch size = 16`
+
+```
+Cooking at the moment
+```
