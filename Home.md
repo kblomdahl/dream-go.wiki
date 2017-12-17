@@ -17,7 +17,7 @@ This is necessary because White gets a 7.5 points handicap, and this needs to be
 <li value="3">
 <b>Our liberties</b>
 
-Six planes are used to encode the number of liberties of the group each vertex on the board belongs to. The first plane indicates whether a vertex has exactly one liberty, the second plane whether the vertex has exactly two liberties, etc.
+Six planes are used to encode the number of liberties of our group has. The first plane indicates whether a group has exactly one liberty, the second plane whether the vertex has exactly two liberties, etc.
 </li>
 <li value="9">
 <b>Our liberties after move</b>
