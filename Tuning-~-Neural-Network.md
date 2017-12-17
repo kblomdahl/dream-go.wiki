@@ -57,7 +57,7 @@ Normalized real time is: _13.3 / 484 = 0.0274793388_
 
 As can be observed from the above examples and the benchmarks dropping the number of channels from _256_ to _128_ gives about a 3x speed-up with no observable loss of strength.
 
-## Infinite batch size
+## Larger batch size
 The monte carlo tree search evaluate the neural network in batch sizes up-to 8 as indicated by the _DeepMind_ paper. However this number seems a bit arbitrary, and since the neural network is the bottleneck of the search it might be better to use a bigger batch size. To this effect we test running with a batch size equal to the number of threads used (_16_ on my machine).
 
 Changing the batch size could have two effects:
