@@ -80,10 +80,17 @@ This is the result of a playoff between different versions of the program. The e
 * `dg-64-16` - `num_threads = 64`,  `batch size = 16`
 * `dg-64-32` - `num_threads = 64`,  `batch size = 32`
 
-As can be observed from the benchmarks, there is a minimal performance improvement beyond a batch size of 16 (may be platform specific). But it seems beneficial to increase the default number of threads to 64 and the batch size to 16 as the change in playing strength is (not yet determined).
+As can be observed from the benchmarks, there is a minimal performance improvement beyond a batch size of 16 (may be platform specific). But it seems beneficial to increase the default number of threads to 64 and the batch size to 16 as the change in playing strength is within the margin of error.
 
 ```
-Cooking at the moment
+# Played 178 games between all engines, outputting the confidence
+# interval for each engine winning against every other engine.
+
+                      vs 1. ./dist/dg-16-8   vs 2. ./dist/dg-16-16  vs 3. ./dist/dg-64-16  vs 4. ./dist/dg-64-32  
+2. ./dist/dg-16-16    61% - 72%              -                      32% - 42%              57% - 67%              
+3. ./dist/dg-64-16    41% - 52%              58% - 68%              -                      50% - 61%              
+1. ./dist/dg-16-8     -                      28% - 39%              48% - 59%              48% - 59%              
+4. ./dist/dg-64-32    41% - 52%              33% - 43%              39% - 50%              -                      
 ```
 
 ### Benchmark `NUM_THREADS=16` `BATCH_SIZE=8`
