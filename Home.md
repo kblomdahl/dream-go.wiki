@@ -22,7 +22,7 @@ Six planes are used to encode the number of liberties of our group has. The firs
 <li value="9">
 <b>Our liberties after move</b>
 
-This is a one move look-a-head to make the engine able to detect ladders. The number if encoded as six binary planes similar to <b>our liberties</b>.
+This is a one move look-a-head to make the engine able to detect ladders. The number is encoded as six binary planes similar to <b>our liberties</b>.
 </li>
 <li value="15">
 <b>Our territory (closest to our vertex)</b>
