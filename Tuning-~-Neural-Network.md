@@ -132,3 +132,22 @@ sys	1m11,523s
 ```
 
 Benchmark result is 0.010427499
+
+## Transposition Table
+A transposition table was implemented to avoid computing the neural network for the same input twice. This can happen because of transposition, e.g. because playing `d4 q16 d16` is the same as playing `d16 q16 d4`.
+
+This may result is slightly different play compared to before because we lose entropy introduced by symmetry. Previously each evaluation of the same position may use a different symmetry, however now, due to memoization, the same symmetry is always used for the same board position so long as the entry is still in the transposition table.
+
+This should result in a performance improvement, especially during long self-play sessions where especially the first few opening moves are largely the same:
+
+```
+$ time ./target/release/dream_go --self-play 5 > self_play.sgf 
+
+real	6m30,723s
+user	19m22,639s
+sys	1m21,313s
+$ ls -lh self_play.sgf 
+-rw-r--r-- 1 kalle kalle 675K dec 17 21:35 self_play.sgf
+```
+
+This gives a benchmark result of 0.00962963, which is 4% better than without the table (which can be observed from the previous section).
