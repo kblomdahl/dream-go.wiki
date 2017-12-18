@@ -74,6 +74,13 @@ $ ls -lh self_play_6.sgf
 ```
 
 ```
+$ time ./target/release/dream_go --self-play 5 > self_play_7.sgf
+
+real	12m1.133s
+user	19m49.312s
+sys	2m45.780s
+$ ls -lh self_play_7.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 837K Dec 18 06:16 self_play_7.sgf
 ```
 
 ```
