@@ -148,6 +148,25 @@ $ ls -lh self_play_1.sgf
 -rw-rw-r-- 1 ubuntu ubuntu 713K Dec 18 05:42 self_play_1.sgf
 ```
 
+### 6x `dream_go` (running at the same time)
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
 # Version 0.3.0
 All benchmarks in this section were run using version 0.3.0 of _Dream Go_ using the `half` branch to take advantage of tensor cores where they are available.
 
