@@ -150,21 +150,63 @@ $ ls -lh self_play_1.sgf
 
 ### 6x `dream_go` (running at the same time)
 ```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_11.sgf
+
+real	29m25.600s
+user	27m32.328s
+sys	5m58.896s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_11.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 941K Dec 18 06:58 self_play_11.sgf
 ```
 
 ```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_12.sgf
+
+real	26m12.716s
+user	24m55.496s
+sys	5m9.864s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_12.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 858K Dec 18 06:54 self_play_12.sgf
 ```
 
 ```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_13.sgf
+
+real	32m1.318s
+user	30m20.356s
+sys	6m55.292s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_13.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 1.1M Dec 18 07:00 self_play_13.sgf
 ```
 
 ```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_14.sgf
+
+real	29m37.089s
+user	27m27.828s
+sys	6m6.052s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_14.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 918K Dec 18 06:58 self_play_14.sgf
 ```
 
 ```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_15.sgf
+
+real	33m38.079s
+user	32m53.396s
+sys	7m3.724s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_15.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 1.3M Dec 18 07:02 self_play_15.sgf
 ```
 
 ```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_16.sgf
+
+real	34m10.871s
+user	35m54.220s
+sys	7m12.120s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_16.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 1.2M Dec 18 07:03 self_play_16.sgf
 ```
 
 # Version 0.3.0
