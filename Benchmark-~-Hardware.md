@@ -46,6 +46,13 @@ test nn::tests::batch_size_64                ... bench:   9,310,321 ns/iter (+/-
 ```
 
 ```
+$ time ./target/release/dream_go --self-play 5 > self_play.sgf
+
+real	8m45.569s
+user	38m50.316s
+sys	1m42.016s
+$ ls -lh self_play.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 890K Dec 18 05:26 self_play.sgf
 ```
 
 ## `NCv2` ($2.07 Azure)
