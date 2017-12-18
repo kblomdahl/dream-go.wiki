@@ -5,25 +5,39 @@ Performance tests of revision `f840c89` on different architectures to determine 
 <table>
 <thead><tr>
 <th>Instance Type</th>
+<th># Engines</th>
+<th># Games per Hour</th>
 <th>Price per Hour</th>
-<th>Number of Engines</th>
-<th>Number of Games per Hour</th>
 <th>Price per Game</th>
 </tr></thead>
 <tbody>
 <tr>
 <td>p2.xlarge</td>
-<td>$0.9</td>
 <td>1</td>
 <td>6.230529595</td>
+<td>$0.9</td>
 <td>$0.14445</td>
 </tr>
 <tr>
 <td>p3.2xlarge</td>
-<td>$3.06</td>
 <td>1</td>
 <td>34.28571429</td>
+<td>$3.06</td>
 <td>$0.08925</td>
+</tr>
+<tr>
+<td>p3.2xlarge</td>
+<td>2</td>
+<td>66.27824261</td>
+<td>$3.06</td>
+<td>$0.0461975</td>
+</tr>
+<tr>
+<td>p3.2xlarge</td>
+<td>3</td>
+<td>80.99256442</td>
+<td>$3.06</td>
+<td>$0.03796666667</td>
 </tr>
 </tbody>
 </table>
