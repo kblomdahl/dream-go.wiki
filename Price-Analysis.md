@@ -1,6 +1,26 @@
 # Version 0.4.0 `f840c89`
 Performance tests of revision `f840c89` on different architectures to determine the best performance / price. All tests that were ran on the amazon cloud were ran using the `Deep Learning AMI with Source Code (CUDA 9, Ubuntu)` AMI.
 
+## Summary
+<table>
+<thead><tr>
+<th>Instance Type</th>
+<th>Price per Hour</th>
+<th>Number of Engines</th>
+<th>Number of Games per Hour</th>
+<th>Price per Game</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>p2.xlarge</td>
+<td>$0.9</td>
+<td>1</td>
+<td>6.230529595</td>
+<td>$0.14445</td>
+</tr>
+</tbody>
+</table>
+
 ## `p2.xlarge` ($0.9 AWS)
 Because the _Tesla K80_ lacks certain compute capabilities that are requires for `f16` and `i8` some benchmarks were omitted as they would panic with an `ArchMismatch` exception.
 
