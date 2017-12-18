@@ -57,9 +57,23 @@ $ ls -lh self_play.sgf
 
 ### 2x `dream_go` (running at the same time)
 ```
+$ time ./target/release/dream_go --self-play 5 > self_play_9.sgf
+
+real	9m17.883s
+user	19m3.840s
+sys	2m13.204s
+$ ls -lh self_play_9.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 801K Dec 18 06:26 self_play_9.sgf
 ```
 
 ```
+$ time ./target/release/dream_go --self-play 5 > self_play_10.sgf
+
+real	8m50.531s
+user	17m24.568s
+sys	2m3.472s
+$ ls -lh self_play_10.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 729K Dec 18 06:26 self_play_10.sgf
 ```
 
 ### 3x `dream_go` (running at the same time)
@@ -133,22 +147,6 @@ sys	2m59.780s
 $ ls -lh self_play_1.sgf
 -rw-rw-r-- 1 ubuntu ubuntu 713K Dec 18 05:42 self_play_1.sgf
 ```
-
-
-## `NCv2` ($2.07 Azure)
-```
-```
-
-```
-```
-
-## `ND` ($2.07 Azure)
-```
-```
-
-```
-```
-
 
 # Version 0.3.0
 All benchmarks in this section were run using version 0.3.0 of _Dream Go_ using the `half` branch to take advantage of tensor cores where they are available.
