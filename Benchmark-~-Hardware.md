@@ -55,6 +55,48 @@ $ ls -lh self_play.sgf
 -rw-rw-r-- 1 ubuntu ubuntu 890K Dec 18 05:26 self_play.sgf
 ```
 
+### 4x `dream_go` (running at the same time)
+```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_4.sgf
+
+real	14m10.298s
+user	17m47.460s
+sys	3m2.612s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_4.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 737K Dec 18 05:43 self_play_4.sgf
+```
+
+```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_3.sgf
+
+real	15m47.787s
+user	22m25.872s
+sys	3m29.220s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_3.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 865K Dec 18 05:44 self_play_3.sgf
+```
+
+```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_2.sgf
+
+real	13m41.935s
+user	16m47.504s
+sys	3m0.728s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_2.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 703K Dec 18 05:42 self_play_2.sgf
+```
+
+```
+ubuntu@ip-172-31-88-159:~/dream-go$ time ./target/release/dream_go --self-play 5 > self_play_1.sgf
+
+real	13m45.227s
+user	17m2.452s
+sys	2m59.780s
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_1.sgf
+-rw-rw-r-- 1 ubuntu ubuntu 713K Dec 18 05:42 self_play_1.sgf
+```
+
+
 ## `NCv2` ($2.07 Azure)
 ```
 ```
