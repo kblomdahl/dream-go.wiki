@@ -1,3 +1,68 @@
+# Version 0.4.0 `f840c89`
+Performance tests of revision `f840c89` on different architectures to determine the best performance / price. All tests that were ran on the amazon cloud were ran using the `Deep Learning AMI with Source Code (CUDA 9, Ubuntu)` AMI.
+
+## `p2.xlarge` ($0.9 AWS)
+Because the _Tesla K80_ lacks certain compute capabilities that are requires for `f16` and `i8` some benchmarks were omitted as they would panic with an `ArchMismatch` exception.
+
+```
+test nn::ffi::type_bench::f32_conv_128       ... bench:     132,920 ns/iter (+/- 1,132)
+test nn::ffi::type_bench::f32_conv_256       ... bench:     447,704 ns/iter (+/- 2,487)
+test nn::tests::batch_size_01                ... bench:   6,394,636 ns/iter (+/- 54,524)
+test nn::tests::batch_size_02                ... bench:  10,634,668 ns/iter (+/- 40,974)
+test nn::tests::batch_size_04                ... bench:  18,565,976 ns/iter (+/- 160,652)
+test nn::tests::batch_size_08                ... bench:  32,097,656 ns/iter (+/- 354,967)
+test nn::tests::batch_size_16                ... bench:  59,266,825 ns/iter (+/- 342,905)
+test nn::tests::batch_size_32                ... bench: 117,076,828 ns/iter (+/- 2,326,526)
+test nn::tests::batch_size_64                ... bench: 234,864,734 ns/iter (+/- 4,851,868)
+```
+
+```
+$ time ./target/release/dream_go --self-play 5 > self_play.sgf
+
+real	48m9.301s
+user	49m59.140s
+sys	9m32.172s
+$ ls -lh self_play.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 769K Dec 18 05:26 self_play.sgf
+```
+
+## `p3.2xlarge` ($3.06 AWS)
+These benchmarks were ran with the `tensor-core` feature turned on.
+
+```
+test nn::ffi::type_bench::f16_conv_128       ... bench:      53,584 ns/iter (+/- 71)
+test nn::ffi::type_bench::f16_conv_256       ... bench:      92,482 ns/iter (+/- 269)
+test nn::ffi::type_bench::f32_conv_128       ... bench:      59,289 ns/iter (+/- 61)
+test nn::ffi::type_bench::f32_conv_256       ... bench:     124,823 ns/iter (+/- 266)
+test nn::ffi::type_bench::i8_conv_128        ... bench:      59,076 ns/iter (+/- 90)
+test nn::ffi::type_bench::i8_conv_256        ... bench:     107,320 ns/iter (+/- 114)
+test nn::tests::batch_size_01                ... bench:   3,134,272 ns/iter (+/- 20,861)
+test nn::tests::batch_size_02                ... bench:   3,158,071 ns/iter (+/- 20,891)
+test nn::tests::batch_size_04                ... bench:   3,276,771 ns/iter (+/- 23,734)
+test nn::tests::batch_size_08                ... bench:   3,411,900 ns/iter (+/- 27,049)
+test nn::tests::batch_size_16                ... bench:   3,738,877 ns/iter (+/- 24,245)
+test nn::tests::batch_size_32                ... bench:   5,603,539 ns/iter (+/- 47,890)
+test nn::tests::batch_size_64                ... bench:   9,310,321 ns/iter (+/- 50,862)
+```
+
+```
+```
+
+## `NCv2` ($2.07 Azure)
+```
+```
+
+```
+```
+
+## `ND` ($2.07 Azure)
+```
+```
+
+```
+```
+
+
 # Version 0.3.0
 All benchmarks in this section were run using version 0.3.0 of _Dream Go_ using the `half` branch to take advantage of tensor cores where they are available.
 
