@@ -11,4 +11,6 @@ This requires careful monitoring, to accommodate this we will split the self-pla
 * **80%** will be used to train the model, henceforth called the _training set_.
 * **20%** will be used to test the model, henceforth called the _test set_.
 
-After each training pass we will monitor the accuracy of the _policy_ and _value_ head on both the training and test set.
+After each training pass we will monitor the accuracy of the _policy_ and _value_ head on both the training and test set. The accuracy for data augmentation ratios between 100% to 800% and its effect on the accuracy of the test and training set can be seen in chart 1.
+
+Chart 1: Cooking at the moment
