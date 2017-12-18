@@ -177,6 +177,8 @@ user	30m20.356s
 sys	6m55.292s
 ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_13.sgf 
 -rw-rw-r-- 1 ubuntu ubuntu 1.1M Dec 18 07:00 self_play_13.sgf
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -l self_play_13.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 1149227 Dec 18 07:00 self_play_13.sgf
 ```
 
 ```
@@ -197,6 +199,8 @@ user	32m53.396s
 sys	7m3.724s
 ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_15.sgf 
 -rw-rw-r-- 1 ubuntu ubuntu 1.3M Dec 18 07:02 self_play_15.sgf
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -l self_play_15.sgf
+-rw-rw-r-- 1 ubuntu ubuntu 1258771 Dec 18 07:02 self_play_15.sgf
 ```
 
 ```
@@ -207,6 +211,8 @@ user	35m54.220s
 sys	7m12.120s
 ubuntu@ip-172-31-88-159:~/dream-go$ ls -lh self_play_16.sgf 
 -rw-rw-r-- 1 ubuntu ubuntu 1.2M Dec 18 07:03 self_play_16.sgf
+ubuntu@ip-172-31-88-159:~/dream-go$ ls -l self_play_16.sgf
+-rw-rw-r-- 1 ubuntu ubuntu 1255995 Dec 18 07:03 self_play_16.sgf
 ```
 
 # Version 0.3.0
