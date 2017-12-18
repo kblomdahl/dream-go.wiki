@@ -18,6 +18,13 @@ Performance tests of revision `f840c89` on different architectures to determine 
 <td>6.230529595</td>
 <td>$0.14445</td>
 </tr>
+<tr>
+<td>p3.2xlarge</td>
+<td>$3.06</td>
+<td>1</td>
+<td>34.28571429</td>
+<td>$0.08925</td>
+</tr>
 </tbody>
 </table>
 
