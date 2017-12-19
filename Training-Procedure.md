@@ -13,7 +13,7 @@ This requires careful monitoring, to accommodate this we will split the self-pla
 
 After each training pass we will monitor the accuracy of the _policy_ and _value_ head on both the training and test.
 
-Initial attempts had the _value_ head overfit badly in the very early iterations, jumping to 100% almost instantly. To prevent this, we decreased the weight of the _MSE_ component in the loss function to _0.01_, this seemed to fix the instant overfitting but long term the _value_ head is still a problem since as can be seen in Table&nbsp;1 it still overfits. The _policy_ head on the other hand seems to be performing fine, with an accuracy that only differs very slightly in the _training_ and _test_ set.
+Initial attempts had the _value_ head overfit badly in the very early iterations, jumping to 100% accuracy almost instantly. To prevent this, we decreased the weight of the _MSE_ component in the loss function to _0.01_, this seemed to fix the instant overfitting but long term the _value_ head is still a problem since as can be seen in Table&nbsp;1 it still overfits. The _policy_ head on the other hand seems to be performing fine, with an accuracy that only differs very slightly in the _training_ and _test_ set.
 
 <table>
 <caption>Table 1: Accuracy over time for 800% data augmentation</caption>
