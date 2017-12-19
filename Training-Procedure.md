@@ -11,6 +11,18 @@ This requires careful monitoring, to accommodate this we will split the self-pla
 * **80%** will be used to train the model, henceforth called the _training set_.
 * **20%** will be used to test the model, henceforth called the _test set_.
 
-After each training pass we will monitor the accuracy of the _policy_ and _value_ head on both the training and test set. The accuracy for data augmentation ratios between 100% to 800% and its effect on the accuracy of the test and training set can be seen in chart 1.
+After each training pass we will monitor the accuracy of the _policy_ and _value_ head on both the training and test.
 
-Chart 1: Cooking at the moment
+Initial attempts had the _value_ head overfit badly in the very early iterations, jumping to 100% almost instantly. To prevent this, we decreased the weight of the _MSE_ component in the loss function to _0.01_, this seemed to fix the instant overfitting but long term the _value_ head is still a problem since as can be seen in Table&nbsp;1 it still overfits. The _policy_ head on the other hand seems to be performing fine, with an accuracy that only differs very slightly in the _training_ and _test_ set.
+
+<table>
+<caption>Table 1: Accuracy over time for 800% data augmentation</caption>
+<thead>
+<tr><th rowspan="2">Iteration Count</th><th colspan="2">Training Accuracy (%)</th><th colspan="2">Test Accuracy (%)</th></tr>
+<tr><th>Policy</th><th>Value</th><th>Policy</th><th>Value</th></tr>
+</thead>
+<tbody>
+<tr><td>10,000</td><td>50.44%</td><td>62.89%</td><td>-</td><td>-</td></tr>
+<tr><td>42,000</td><td>60.63%</td><td>78.11%</td><td>55.4%</td><td>53.4%</td></tr>
+</tbody>
+</table>
