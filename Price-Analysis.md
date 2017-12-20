@@ -102,7 +102,7 @@ test p16_256_winograd             ... bench:      68,958 ns/iter (+/- 490)
 ```
 
 ```
-$ time ./target/release/dream_go --self-play 5 > self_play.sgf
+$ time ./dream_go --self-play 5 > self_play.sgf
 
 real	7m26,822s
 user	9m21,452s
