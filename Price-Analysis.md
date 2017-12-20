@@ -114,9 +114,30 @@ $ ls -lh self_play.sgf
 ## AWS `p3.2xlarge` ($ 3.06)
 
 ```
+test batch_size_01 ... bench:   3,045,977 ns/iter (+/- 11,225)
+test batch_size_02 ... bench:   3,036,825 ns/iter (+/- 19,836)
+test batch_size_04 ... bench:   3,124,715 ns/iter (+/- 27,894)
+test batch_size_08 ... bench:   3,241,507 ns/iter (+/- 14,653)
+test batch_size_16 ... bench:   3,692,487 ns/iter (+/- 14,756)
+test batch_size_32 ... bench:   5,926,217 ns/iter (+/- 34,319)
+test batch_size_64 ... bench:   9,151,382 ns/iter (+/- 62,933)
 ```
 
 ```
+test f16_128_implicitprecompgemm  ... bench:      53,458 ns/iter (+/- 122)
+test f16_128_winogradnonfused     ... bench:      53,949 ns/iter (+/- 183)
+test f16_256_implicitprecompgemm  ... bench:      90,375 ns/iter (+/- 249)
+test f16_256_winogradnonfused     ... bench:      92,540 ns/iter (+/- 247)
+test f32_128_winograd             ... bench:      59,548 ns/iter (+/- 61)
+test f32_256_winograd             ... bench:     125,820 ns/iter (+/- 397)
+test i8_128_implicitprecompgemm   ... bench:      59,164 ns/iter (+/- 90)
+test i8_256_implicitprecompgemm   ... bench:     107,432 ns/iter (+/- 82)
+test i8x4_128_implicitprecompgemm ... bench:      59,211 ns/iter (+/- 55)
+test i8x4_256_implicitprecompgemm ... bench:     107,521 ns/iter (+/- 33)
+test p16_128_implicitprecompgemm  ... bench:      54,308 ns/iter (+/- 135)
+test p16_128_winograd             ... bench:      67,002 ns/iter (+/- 74)
+test p16_256_implicitprecompgemm  ... bench:      91,502 ns/iter (+/- 223)
+test p16_256_winograd             ... bench:     142,275 ns/iter (+/- 108)
 ```
 
 ### 1x `dream_go`
