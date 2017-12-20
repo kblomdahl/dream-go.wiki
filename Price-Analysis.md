@@ -142,6 +142,13 @@ test p16_256_winograd             ... bench:     142,275 ns/iter (+/- 108)
 
 ### 1x `dream_go`
 ```
+ubuntu@ip-172-31-94-215:[dream-go]$ time ./target/release/dream_go --self-play 5 > data/self_play_1_1.sgf
+
+real	3m49.137s
+user	4m59.268s
+sys	3m1.660s
+ubuntu@ip-172-31-94-215:[dream-go]$ ls -lh data/self_play_1_1.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 772K Dec 20 14:19 data/self_play_1_1.sgf
 ```
 
 ### 2x `dream_go`
