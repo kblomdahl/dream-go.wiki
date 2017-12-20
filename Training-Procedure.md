@@ -35,7 +35,7 @@ In addition to the training and test accuracies the networks were also matched a
 1. In the matches with _800_ playouts the final score was _10 - 0_ in favour of the weights trained from human games.
 2. In the matches with _1_ playout the final score was _28 - 22_ in favour of the weights trained from human games.
 
-This suggests that the _policy head_ of the self-play are only slightly worse than the weights trained from human games but the _value head_ is dragging the quality of the search down as soon as it gets involved.
+This suggests that the _policy head_ trained from self-play is only slightly worse than the weights trained from human games but the _value head_ is dragging the quality of the search down as soon as it gets involved.
 
 ## Conclusion
 There seems to be severe issues with the _value head_ overfitting with our small amount of data, and only decreasing the weight of the MSE component is not enough. The _policy head_ is also overfitting but to a much lesser degree.
