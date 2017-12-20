@@ -63,13 +63,6 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>?</td>
 <td>$ ?</td>
 </tr>
-<tr>
-<td><tt>p3.2xlarge</tt></td>
-<td>6</td>
-<td>$ 3.06</td>
-<td>?</td>
-<td>$ ?</td>
-</tr>
 </tbody>
 </table>
 
@@ -293,25 +286,6 @@ user    14m29.920s
 sys     5m29.376s
 $ ls -lh data/self_play_5_5.sgf 
 -rw-rw-r-- 1 ubuntu ubuntu 839K Dec 20 15:32 data/self_play_5_5.sgf
-```
-
-### 6x `dream_go`
-```
-```
-
-```
-```
-
-```
-```
-
-```
-```
-
-```
-```
-
-```
 ```
 
 # Version 0.4.0 `f840c89`
