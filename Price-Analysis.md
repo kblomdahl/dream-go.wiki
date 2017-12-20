@@ -2,7 +2,7 @@
 Running benchmarks for price analysis of commit `f046595` with the following configuration:
 
 * `tensor-core` feature enabled
-* `Deep Learning AMI with Source Code (CUDA 9, Ubuntu)` AMI on `us-west-2`
+* `Deep Learning AMI with Source Code (CUDA 9, Ubuntu)` AMI on `us-east-1`
 * Weights from preview of pre-release 0.5.0. [Download here](https://github.com/Chicoryn/dream-go/releases/download/untagged-913a4130bbcbefa3a2a6/dg050_weights.zip)
 
 ## Summary
