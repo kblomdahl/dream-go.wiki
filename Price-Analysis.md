@@ -11,14 +11,14 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <tr>
 <th colspan="2">Configuration</th>
 <th colspan="3">Performance</th>
-<th rowspan="2">Price per Game</th>
+<th rowspan="2">$ / Game</th>
 </tr>
 <tr>
 <th>Instance Type</th>
 <th># Engines</th>
-<th>Price / Hour</th>
+<th>$ / Hour</th>
 <th>Games / Hour</th>
-<th>KiB / Minute</th>
+<th>KiB / Min</th>
 </tr>
 </thead>
 <tbody>
