@@ -60,8 +60,8 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td><tt>p3.2xlarge</tt></td>
 <td>5</td>
 <td>$ 3.06</td>
-<td>?</td>
-<td>$ ?</td>
+<td>93.31</td>
+<td>$ 0.03279</td>
 </tr>
 </tbody>
 </table>
