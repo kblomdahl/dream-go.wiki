@@ -24,6 +24,6 @@ Initial attempts had the _value_ head overfit badly in the very early iterations
 <tbody>
 <tr><td>10,000</td><td>50.44%</td><td>62.89%</td><td>-</td><td>-</td></tr>
 <tr><td>42,000</td><td>60.63%</td><td>78.11%</td><td>55.4%</td><td>53.4%</td></tr>
-<tr><td>82,270</td><td>67.1%</td><td>81.9%</td><td>65.4%</td><td>56.2%</td></tr>
+<tr><td>82,270</td><td>67.24%</td><td>80.98%</td><td>65.4%</td><td>56.2%</td></tr>
 </tbody>
 </table>
