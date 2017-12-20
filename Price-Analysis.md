@@ -246,18 +246,53 @@ $ ls -lh data/self_play_4_4.sgf
 
 ### 5x `dream_go`
 ```
+$ time ./dream_go --self-play 5 > data/self_play_5_1.sgf
+
+real    18m45.299s
+user    15m14.616s
+sys     5m59.068s
+$ ls -lh data/self_play_5_1.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 881K Dec 20 15:32 data/self_play_5_1.sgf
 ```
 
 ```
+$ time ./dream_go --self-play 5 > data/self_play_5_2.sgf 
+
+real    11m55.281s
+user    9m25.060s
+sys     3m29.836s
+$ ls -lh data/self_play_5_2.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 538K Dec 20 15:25 data/self_play_5_2.sgf
 ```
 
 ```
+$ time ./dream_go --self-play 5 > data/self_play_5_3.sgf
+
+real    16m26.555s
+user    13m2.060s
+sys     4m56.452s
+$ ls -lh data/self_play_5_3.sgf
+-rw-rw-r-- 1 ubuntu ubuntu 770K Dec 20 15:30 data/self_play_5_3.sgf
 ```
 
 ```
+$ time ./dream_go --self-play 5 > data/self_play_5_4.sgf
+
+real    17m22.123s
+user    13m51.296s
+sys     5m14.188s
+$ ls -lh data/self_play_5_4.sgf
+-rw-rw-r-- 1 ubuntu ubuntu 812K Dec 20 15:31 data/self_play_5_4.sgf
 ```
 
 ```
+$ time ./dream_go --self-play 5 > data/self_play_5_5.sgf
+
+real    18m4.519s
+user    14m29.920s
+sys     5m29.376s
+$ ls -lh data/self_play_5_5.sgf 
+-rw-rw-r-- 1 ubuntu ubuntu 839K Dec 20 15:32 data/self_play_5_5.sgf
 ```
 
 ### 6x `dream_go`
