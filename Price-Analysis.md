@@ -1,3 +1,193 @@
+# Version 0.5.0 (Preview) `f046595`
+Running benchmarks for price analysis of commit `f046595` with the following configuration:
+
+* `tensor-core` feature enabled
+* `Deep Learning AMI with Source Code (CUDA 9, Ubuntu)` AMI on `us-west-2`
+* Weights from preview of pre-release 0.5.0. [Download here](https://github.com/Chicoryn/dream-go/releases/download/untagged-913a4130bbcbefa3a2a6/dg050_weights.zip)
+
+## Summary
+<table>
+<thead>
+<tr>
+<th colspan="2">Configuration</th>
+<th colspan="2">Performance</th>
+<th rowspan="2">Price per Game</th>
+</tr>
+<tr>
+<th>Instance Type</th>
+<th># Engines</th>
+<th>Price / Hour</th>
+<th>Games / Hour</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA GTX 1080 Ti</td>
+<td>1</td>
+<td>$ 0</td>
+<td>40.36</td>
+<td>$ 0</td>
+</tr>
+<tr>
+<td><tt>p3.2xlarge</tt></td>
+<td>1</td>
+<td>$ 3.06</td>
+<td>?</td>
+<td>$ ?</td>
+</tr>
+<tr>
+<td><tt>p3.2xlarge</tt></td>
+<td>2</td>
+<td>$ 3.06</td>
+<td>?</td>
+<td>$ ?</td>
+</tr>
+<tr>
+<td><tt>p3.2xlarge</tt></td>
+<td>3</td>
+<td>$ 3.06</td>
+<td>?</td>
+<td>$ ?</td>
+</tr>
+<tr>
+<td><tt>p3.2xlarge</tt></td>
+<td>4</td>
+<td>$ 3.06</td>
+<td>?</td>
+<td>$ ?</td>
+</tr>
+<tr>
+<td><tt>p3.2xlarge</tt></td>
+<td>5</td>
+<td>$ 3.06</td>
+<td>?</td>
+<td>$ ?</td>
+</tr>
+<tr>
+<td><tt>p3.2xlarge</tt></td>
+<td>6</td>
+<td>$ 3.06</td>
+<td>?</td>
+<td>$ ?</td>
+</tr>
+</tbody>
+</table>
+
+## NVIDIA GTX 1080 Ti ($ 0)
+```
+test batch_size_01 ... bench:   1,452,455 ns/iter (+/- 38,992)
+test batch_size_02 ... bench:   2,002,671 ns/iter (+/- 27,326)
+test batch_size_04 ... bench:   3,001,653 ns/iter (+/- 359,190)
+test batch_size_08 ... bench:   4,703,958 ns/iter (+/- 95,260)
+test batch_size_16 ... bench:   8,465,678 ns/iter (+/- 211,976)
+test batch_size_32 ... bench:  16,194,790 ns/iter (+/- 266,742)
+test batch_size_64 ... bench:  31,547,554 ns/iter (+/- 2,597,150)
+```
+
+```
+test f16_128_implicitprecompgemm  ... bench:           0 ns/iter (+/- 0)
+test f16_128_winogradnonfused     ... bench:           0 ns/iter (+/- 0)
+test f16_256_implicitprecompgemm  ... bench:           0 ns/iter (+/- 0)
+test f16_256_winogradnonfused     ... bench:           0 ns/iter (+/- 0)
+test f32_128_winograd             ... bench:      21,976 ns/iter (+/- 317)
+test f32_256_winograd             ... bench:      72,703 ns/iter (+/- 620)
+test i8_128_implicitprecompgemm   ... bench:      31,196 ns/iter (+/- 81)
+test i8_256_implicitprecompgemm   ... bench:      52,931 ns/iter (+/- 70)
+test i8x4_128_implicitprecompgemm ... bench:      32,366 ns/iter (+/- 130)
+test i8x4_256_implicitprecompgemm ... bench:      54,949 ns/iter (+/- 97)
+test p16_128_implicitprecompgemm  ... bench:     103,313 ns/iter (+/- 264)
+test p16_128_winograd             ... bench:      22,199 ns/iter (+/- 58)
+test p16_256_implicitprecompgemm  ... bench:     196,970 ns/iter (+/- 3,762)
+test p16_256_winograd             ... bench:      68,958 ns/iter (+/- 490)
+```
+
+```
+$ time ./target/release/dream_go --self-play 5 > self_play.sgf
+
+real	7m26,822s
+user	9m21,452s
+sys	1m53,883s
+$ ls -lh self_play.sgf 
+-rw-r--r-- 1 kalle kalle 815K dec 20 13:47 self_play.sgf
+```
+
+## AWS `p3.2xlarge` ($ 3.06)
+
+```
+```
+
+```
+```
+
+### 1x `dream_go`
+```
+```
+
+### 2x `dream_go`
+```
+```
+
+```
+```
+
+### 3x `dream_go`
+```
+```
+
+```
+```
+
+```
+```
+
+### 4x `dream_go`
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+### 5x `dream_go`
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+### 6x `dream_go`
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
+```
+```
+
 # Version 0.4.0 `f840c89`
 Performance tests of revision `f840c89` on different architectures to determine the best performance / price. All tests that were ran on the amazon cloud were ran using the `Deep Learning AMI with Source Code (CUDA 9, Ubuntu)` AMI.
 
