@@ -10,7 +10,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <thead>
 <tr>
 <th colspan="2">Configuration</th>
-<th colspan="2">Performance</th>
+<th colspan="3">Performance</th>
 <th rowspan="2">Price per Game</th>
 </tr>
 <tr>
@@ -18,6 +18,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <th># Engines</th>
 <th>Price / Hour</th>
 <th>Games / Hour</th>
+<th>KiB / Minute</th>
 </tr>
 </thead>
 <tbody>
@@ -26,6 +27,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>1</td>
 <td>$ 0</td>
 <td>40.36</td>
+<td>-</td>
 <td>$ 0</td>
 </tr>
 <tr>
@@ -33,6 +35,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>1</td>
 <td>$ 3.06</td>
 <td>78.60</td>
+<td>0.00494</td>
 <td>$ 0.0389</td>
 </tr>
 <tr>
@@ -40,6 +43,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>2</td>
 <td>$ 3.06</td>
 <td>90.02</td>
+<td>0.00448</td>
 <td>$ 0.0339</td>
 </tr>
 <tr>
@@ -47,6 +51,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>3</td>
 <td>$ 3.06</td>
 <td>90.63</td>
+<td>0.00428</td>
 <td>$ 0.0338</td>
 </tr>
 <tr>
@@ -54,6 +59,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>4</td>
 <td>$ 3.06</td>
 <td>92.11</td>
+<td>0.00425</td>
 <td>$ 0.03322</td>
 </tr>
 <tr>
@@ -61,6 +67,7 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>5</td>
 <td>$ 3.06</td>
 <td>93.31</td>
+<td>0.00430</td>
 <td>$ 0.03279</td>
 </tr>
 </tbody>
