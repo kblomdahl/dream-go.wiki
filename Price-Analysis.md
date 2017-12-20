@@ -33,14 +33,14 @@ Running benchmarks for price analysis of commit `f046595` with the following con
 <td>1</td>
 <td>$ 3.06</td>
 <td>78.60</td>
-<td>$ ?</td>
+<td>$ 0.0389</td>
 </tr>
 <tr>
 <td><tt>p3.2xlarge</tt></td>
 <td>2</td>
 <td>$ 3.06</td>
 <td>90.02</td>
-<td>$ ?</td>
+<td>$ 0.0339</td>
 </tr>
 <tr>
 <td><tt>p3.2xlarge</tt></td>
