@@ -17,6 +17,6 @@ If one takes this approach, it brings up the question of whether the policy and 
 * Performance wise it should be better to have a merged network instead of two network that does almost the same thing.
 
 ## Experiment on human games
-To test this hypothesis with known _good_ data that the policy head will not overfit, we decided to try it on human games before attempting it on self-play. To this effect a dataset containing 1,507,788 human expert games was used for step 1 resulting in about a 49.8% accuracy (top 1) for the _policy head_ and a 63.7% accuracy for the _value head_ for the _test_ set (from a completely different set of expert games).
+To test this hypothesis with known _good_ data that the policy head will not overfit, we decided to try it on human games before attempting it on self-play. To this effect a dataset containing 1,507,788 human expert games was used for step 1 resulting in about a 56.1% accuracy (top 1) for the _policy head_ and a 61.5% accuracy for the _value head_ for the _test_ set (from a completely different set of professional games).
 
 ``` The rest of the experiment has not yet concluded ```
