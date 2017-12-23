@@ -11,7 +11,7 @@ In step 2 we will throw away the _value head_, and force it to learn a new repre
 If step 2 does not produce anything useful it might be useful to relax the constraint on the _intermediate tower_ during step 2 as well, but that would require more policy self-play games since we now have many more weights (about 23,592,960) we must avoid overfitting. However we probably do not need the full amount of policy self-play games since we could perform some data augmentation and pluck multiple positions and symmetries from each game.
 
 ## Separate policy and value networks
-If one takes this approach, it brings up the question of whether the policy and value networks should not just be split into completely separate tower instead, since we are now training them individually. I believe they should still share the same network for two reasons:
+If one takes this approach, it brings up the question of whether the policy and value networks should not just be split into completely separate towers instead, since we are now training them individually. I believe they should still share the same network for two reasons:
 
 * As observed by DeepMind the dual head approach serves as regularization, and we are optimizing for both the value and policy head during both steps (even if the weights are constant) so we should still get this regularization effect.
 * Performance wise it should be better to have a merged network instead of two network that does almost the same thing.
