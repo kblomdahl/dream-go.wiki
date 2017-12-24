@@ -19,7 +19,7 @@ If one takes this approach, it brings up the question of whether the policy and 
 ## Experiment on human games
 To test this hypothesis with known _good_ data that the policy head will not overfit, we decided to try it on human games before attempting it on self-play. To this effect a dataset containing 1,507,788 human expert games was used for step 1 resulting in about a 49.9% accuracy for the _policy head_ and a 64.2% accuracy for the _value head_ when tested post-training against a completely different set of professional games.
 
-Once the _value head_ was thrown away and re-trained based on policy play from the network generated in step 1 we got an accuracy of _xxx_ and _yyy_ on the test set of professional games. This is lower than in step 1, which is somewhat expected since the original dataset was large enough to not overfit the _value head_ but suggests that this might be a viable approach.
+Once the _value head_ was thrown away and re-trained based on policy play from the network generated in step 1 we got an accuracy of 57.8% for the _value head_ (the policy head was not changed so it remains the same) on the test set of professional games. This is lower than in step 1, which is somewhat expected since the original dataset was large enough to not overfit the _value head_ but suggests that this might be a viable approach.
 
 ```
 $ cargo run -- --policy-play > policy_play.sgf
