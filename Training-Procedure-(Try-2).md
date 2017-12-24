@@ -33,5 +33,15 @@ $ python tools/bootstrap.py --verify test.bin
 We now have three different weights that are worth investigating, the original weights trained only using supervised learning for a long time (`dg-4623b5b`), the new supervised weights from step 1 (`dg-next`), and the ones with a re-trained _value head_ (`dg-nnext`).
 
 ```
-TODO
+                   vs 1. ./dg-4623b5b  vs 2. ./dg-next     vs 3. ./dg-nnext    
+1. ./dg-4623b5b    -                   8 - 12              13 - 7              
+3. ./dg-nnext      7 - 13              13 - 7              -                   
+2. ./dg-next       12 - 8              -                   7 - 13              
 ```
+
+The results, which suggest that `dg-4623b5b > `dg-nnext` > `dg-next` > `dg-4623b5b` suggests that they are essentially the same, or that the difference is sufficiently small that 20 games between each engine are too few. This suggests that the _value head_ trained from pure policy play is no weaker than one learned from supervised games **when it does not overfit**.
+
+This suggest that training a network without two step process is viable.
+
+## Experiments with self-play games
+TODO
