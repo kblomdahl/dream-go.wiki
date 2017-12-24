@@ -39,9 +39,9 @@ We now have three different weights that are worth investigating, the original w
 2. ./dg-next       12 - 8              -                   7 - 13              
 ```
 
-The results, which suggest that `dg-4623b5b > `dg-nnext` > `dg-next` > `dg-4623b5b` suggests that they are essentially the same, or that the difference is sufficiently small that 20 games between each engine are too few. This suggests that the _value head_ trained from pure policy play is no weaker than one learned from supervised games **when it does not overfit**.
+The results, which suggest that `dg-4623b5b` > `dg-nnext` > `dg-next` > `dg-4623b5b` suggests that they are essentially the same, or that the difference is sufficiently small that 20 games between each engine are too few. This implies that the _value head_ trained from pure policy play is no weaker than one learned from supervised games **when it does not overfit**.
 
-This suggest that training a network without two step process is viable.
+This suggest that training a network with the two step process is viable.
 
 ## Experiments with self-play games
 TODO
