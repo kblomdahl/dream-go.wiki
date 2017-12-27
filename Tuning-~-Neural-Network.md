@@ -151,3 +151,21 @@ $ ls -lh self_play.sgf
 ```
 
 This gives a benchmark result of 0.00962963, which is 4% better than without the table (which can be observed from the previous section).
+
+## `7` vs `19` intermediate layers
+Another approach to decrease the network size is to decrease the number of intermediate residual blocks in the network from the original 19 to something smaller. Doing this has several potentially problematic side-effects:
+
+* It reduces the peripheral vision of the network since it can now only see _x_ steps around each vertex instead of the entire board (as with _19_ layers).
+* It means the network has less room to store embedded patterns.
+
+Overall it means such a small network should be significantly weaker than a full _19_ layer network. The question is how much weaker, since as benchmarks shows such a network is also significantly faster.
+
+### Benchmark with `7` intermediate layers
+```
+Waiting for some stuff to cook
+```
+
+### Playing strength
+To test this a network with `7` intermediate layers was trained to achieve a 50% policy accuracy and 67% value accuracy on a testing dataset of profession games. These results are similar to the accuracy that our `19` layer network achieved on paper.
+
+When match against each other, the final score between the two network were 7 - 1 in favour of the `19` layer network. This suggests that it is too small to contain the information necessary for a high leve of play.
