@@ -162,7 +162,13 @@ Overall it means such a small network should be significantly weaker than a full
 
 ### Benchmark with `7` intermediate layers
 ```
-Waiting for some stuff to cook
+test batch_size_01 ... bench:     783,793 ns/iter (+/- 55,443)
+test batch_size_02 ... bench:     892,485 ns/iter (+/- 3,457)
+test batch_size_04 ... bench:   1,231,796 ns/iter (+/- 19,759)
+test batch_size_08 ... bench:   1,897,265 ns/iter (+/- 11,329)
+test batch_size_16 ... bench:   3,427,214 ns/iter (+/- 51,939)
+test batch_size_32 ... bench:   6,542,586 ns/iter (+/- 54,605)
+test batch_size_64 ... bench:  12,515,124 ns/iter (+/- 92,716)
 ```
 
 ### Playing strength
