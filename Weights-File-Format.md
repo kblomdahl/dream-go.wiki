@@ -4,7 +4,7 @@ The weights of the network are stored in a JSON file, with the following schema:
 
 ```json
 {
-    "$name": {"data":"$value", "shape": "$shape"}
+    "$name": {"s": "$scale", "v":"$value"}
 }
 ```
 
