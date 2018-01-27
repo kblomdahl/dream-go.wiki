@@ -25,22 +25,24 @@ Six planes are used to encode the number of liberties of our group has. The firs
 This is a one move look-a-head to make the engine able to detect ladders. The number is encoded as six binary planes similar to <b>our liberties</b>.
 </li>
 <li value="15">
-<b>Our territory (closest to our vertex)</b>
-
-Whether the closest stone to this (empty) vertex is our colour. This plane exists to help the engine with scoring, but might be too simplistic.
-</li>
-<li value="16">
 <b>Our vertices</b>
 
 The vertices of the current, and the five previous board, that contains a stone of our colour.
 </li>
-<li value="22">
+<li value="21">
 <b>Opponent liberties</b>
 </li>
-<li value="28">
-<b>Opponent territory (closest to opponent vertex)</b>
-</li>
-<li value="29">
+<li value="27">
 <b>Opponent vertices</b>
+</li>
+<li value="33">
+<b>Is ladder capture</b>
+
+Whether playing at each vertex captures the stone it gives atari to in a ladder.
+</li>
+<li value="34">
+<b>Is ladder escape</b>
+
+Whether playing at each vertex creates a broken ladder.
 </li>
 </ol>
