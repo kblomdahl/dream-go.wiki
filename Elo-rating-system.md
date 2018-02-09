@@ -22,7 +22,7 @@ R₁ = R₃ + D₁₃
 ...
 ```
 
-This will almost certainly not be solvable using Gaussian elimination. But it should be fairly trivial to solve using a maximum likelihood estimate [[1]](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation).
+This will almost certainly not be solvable using Gaussian elimination. But it should be fairly trivial to solve using a least squares.
 One can also anchor the final Elo ratings by fixing the Elo rating of some player to a constant, this might be useful in order to be able to compare it to other sources:
 
 ```
