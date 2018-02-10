@@ -36,7 +36,7 @@ The previous method has some significant drawbacks, some other authors has sugge
 To compute this we need to estimate the probability given some elo difference `D` of winning as black `P(B₊|D)`, losing as black `P(B₋|D)`, winning as white `P(W₊|D)`, and losing as white `P(W₋|D)`. Given these probabilities and and a game record with 6 black wins, 4 white wins, 2 black loses, and 1 white loses the expected result `P(R|D)` is:
 
 ```
-P(R|D) = binom(13, 10) P(B₊|D)⁶ P(W₊|D)⁴ P(W₋|D)¹ P(B₋|D)²
+P(R|D) = binom(13, 10) · P(B₊|D)⁶ P(W₊|D)⁴ P(W₋|D)¹ P(B₋|D)²
 ```
 
 One can then pick `D` such that this probability is maximized for each match-up. For the sake of simplicity one can compute `P(B₊|D)` and `P(W₋|D)` using the standard elo formula, and then set the loses as the inverse:
