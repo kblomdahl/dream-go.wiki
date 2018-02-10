@@ -28,3 +28,24 @@ One can also anchor the final Elo ratings by fixing the Elo rating of some playe
 ```
 R₂ = 1800
 ```
+
+## Bayesian estimate
+
+The previous method has some significant drawbacks, some other authors has suggested a Bayesian approach.
+
+To compute this we need to estimate the probability given some elo difference `D` of winning as black `P(B₊|D)`, losing as black `P(B₋|D)`, winning as white `P(W₊|D)`, and losing as white `P(W₋|D)`. Given these probabilities and and a game record with 6 black wins, 4 white wins, 2 black loses, and 1 white loses the expected result `P(R|D)` is:
+
+```
+P(R|D) = binom(13, 10) P(B₊|D)⁶ P(W₊|D)⁴ P(W₋|D)¹ P(B₋|D)²
+```
+
+One can then pick `D` such that the difference between the expected and the observed winrate is minimized for each match-up. For the sake of simplicity one can assume compute `P(B₊|D)` and `P(W₋|D)` using the standard elo formula, and then set the loses as the inverse:
+
+```
+P(B₊|D) = 1 / (1 + 10^(D / 400))
+P(B₋|D) = 1 - P(B₊|D)
+P(W₊|D) = 1 / (1 + 10^(D / 400))
+P(W₋|D) = 1 - P(W₊|D)
+```
+
+We can further simplify this if we assume the komi is perfect, i.e. `P(B₊|D) = P(W₊|D)`. If this is not the case then the elo difference between playing as black and white has to be determined empirically.
