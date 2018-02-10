@@ -39,7 +39,7 @@ To compute this we need to estimate the probability given some elo difference `D
 P(R|D) = binom(13, 10) P(B₊|D)⁶ P(W₊|D)⁴ P(W₋|D)¹ P(B₋|D)²
 ```
 
-One can then pick `D` such that the difference between the expected and the observed winrate is minimized for each match-up. For the sake of simplicity one can assume compute `P(B₊|D)` and `P(W₋|D)` using the standard elo formula, and then set the loses as the inverse:
+One can then pick `D` such that this probability is maximized for each match-up. For the sake of simplicity one can compute `P(B₊|D)` and `P(W₋|D)` using the standard elo formula, and then set the loses as the inverse:
 
 ```
 P(B₊|D) = 1 / (1 + 10^(D / 400))
