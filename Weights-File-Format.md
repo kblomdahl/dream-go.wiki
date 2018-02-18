@@ -25,7 +25,7 @@ The values has one of the following dimension orders:
   * `01_upsample/mean:0`
   * `01_upsample/variance:0`
 
-* Residual block. There are 19 of these just replace `02` with a value between 2 and 19.
+* Residual block. There are 19 of these just replace `02` with a value between 2 and 10.
   * `02_residual/weights_1:0`
   * `02_residual/scale_1:0`
   * `02_residual/offset_1:0`
@@ -38,21 +38,21 @@ The values has one of the following dimension orders:
   * `02_residual/variance_2:0`
 
 * Value head
-  * `21v_value/downsample:0`
-  * `21v_value/scale:0`
-  * `21v_value/offset:0`
-  * `21v_value/mean:0`
-  * `21v_value/variance:0`
-  * `21v_value/weights_1:0`
-  * `21v_value/weights_2:0`
-  * `21v_value/bias_1:0`
-  * `21v_value/bias_2:0`
+  * `11v_value/downsample:0`
+  * `11v_value/scale:0`
+  * `11v_value/offset:0`
+  * `11v_value/mean:0`
+  * `11v_value/variance:0`
+  * `11v_value/weights_1:0`
+  * `11v_value/weights_2:0`
+  * `11v_value/bias_1:0`
+  * `11v_value/bias_2:0`
 
 * Policy head
-  * `21p_policy/downsample:0`
-  * `21p_policy/scale:0`
-  * `21p_policy/offset:0`
-  * `21p_policy/mean:0`
-  * `21p_policy/variance:0`
-  * `21p_policy/weights:0`
-  * `21p_policy/bias:0`
+  * `11p_policy/downsample:0`
+  * `11p_policy/scale:0`
+  * `11p_policy/offset:0`
+  * `11p_policy/mean:0`
+  * `11p_policy/variance:0`
+  * `11p_policy/weights:0`
+  * `11p_policy/bias:0`
