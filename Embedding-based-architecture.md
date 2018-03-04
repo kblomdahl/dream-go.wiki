@@ -22,7 +22,7 @@ I suggest the following input features,
   * If each vertex belonged to the current player at the end of the playout
   * If each vertex belonged to the opponent at the end of the playout
 
-The number of elements to use in each embedding is also interesting, since we will use 128 channels in the residual blocks it would be convenient if the input features ended up as such. There are five non-embedded input features, so that leaves us with 123 channels:
+The number of elements to use in each embedding is also interesting, since we will use 128 channels in the residual blocks it would be convenient if the input features ended up as such. There are seven non-embedded input features, so that leaves us with 121 channels:
 
 * **number of moves** ???
 * **3x3 pattern** ???
