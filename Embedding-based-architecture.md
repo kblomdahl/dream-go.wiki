@@ -17,12 +17,14 @@ I suggest the following input features,
   * Embedding of the number of liberties of each vertex (maximum number of liberties any one group can have is 211)
 * **Additional features**
   * If playing at each vertex violates the _super-ko_ rule
+  * If playing at each vertex is a successful ladder capture
+  * If playing at each vertex is a successful ladder escape
   * If playing at each vertex is a valid move
 * **Playout**
   * If each vertex belonged to the current player at the end of the playout
   * If each vertex belonged to the opponent at the end of the playout
 
-The number of elements to use in each embedding is also interesting, since we will use 128 channels in the residual blocks it would be convenient if the input features ended up as such. There are seven non-embedded input features, so that leaves us with 121 channels:
+The number of elements to use in each embedding is also interesting, since we will use 128 channels in the residual blocks it would be convenient if the input features ended up as such. There are nine non-embedded input features, so that leaves us with 119 channels:
 
 * **number of moves** ???
 * **3x3 pattern** ???
