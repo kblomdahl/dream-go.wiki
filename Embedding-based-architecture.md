@@ -19,7 +19,6 @@ I suggest the following input features,
   * If playing at each vertex violates the _super-ko_ rule
   * If playing at each vertex is a successful ladder capture
   * If playing at each vertex is a successful ladder escape
-  * If playing at each vertex is a valid move
 * **Playout**
   * If each vertex belonged to the current player at the end of the playout
   * If each vertex belonged to the opponent at the end of the playout
