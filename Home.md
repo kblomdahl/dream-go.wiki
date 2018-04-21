@@ -35,19 +35,19 @@ The overall architecture is mostly the same as the one used by DeepMind in their
 input
   │
   C₀
-  ├───┬───┬───┐
-  │   │   │   │
-  R₀  Rₘ  Rₙ  Rₚ───┐
-  │   │   │   │    │
-  │   │   │  max  avg
-  ├───┴───┴───┴────┘
-  Rₜ
-  │
+  ├───┬───┬───┐         ⌇
+  │   │   │   │         ⌇
+  R₀  Rₘ  Rₙ  Rₚ───┐    ⌇
+  │   │   │   │    │    ⌇  These layers are what is called a "residual block"
+  │   │   │  max  avg   ⌇  They are repeated nine times, or 40 times as in AlphaZero.
+  ├───┴───┴───┴────┘    ⌇
+  Rₜ                    ⌇
+  │                     ⌇
  ... ──────┐
   │        │
   Cₚ       Cₓ
   │        │
- ...      ...    
+ ...      ...
   │        │
 policy   value
 ```
