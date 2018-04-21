@@ -1,61 +1,53 @@
 Welcome to the dream-go wiki!
 
-## Neural Network Architecture
+# Neural Network Architecture
 
-The neural network architecture is exactly the same as the one used by AlphaGo Zero, with the exception that is only has 128 channels, and has 36 (binary) input features planes. The percentage after the title indicates accuracy loss if said feature is set to zero:
+Since the neural network architecture suggested by DeepMind seems to have huge trouble identifying _Life & Death_ correctly, and seems to have a tendency to memorize sequences of play instead of generalizing. We suggest an alternative set of input features that seeks to include more domain information, and helps to solve some of these problems.
 
-<ol>
-<li value="1">
-<b>A constant plane filled with ones</b> (policy -39.1%, value -9.8%)
+## Input features
 
-This exists to make it easier for the network to detect whether a move occurred at the border of the board as otherwise there is no real way for the network to get a spatial context of the given move.
-</li>
-<li value="2">
-<b>A constant plane filled with ones if we are black</b> (policy 0.0%, value -2.4%)
+I suggest the following input features:
 
-This is necessary because White gets a 7.5 points handicap, and this needs to be accounted for in the scoring.
-</li>
-<li value="3">
-<b>Our liberties</b> (policy -12.5%, value -10.9%)
+* **Global properties**
+  * If the current player is black
+  * If the current player is white
+  * If any move violates the super-ko rule
+* **Board state**
+  * Our vertices
+  * Opponent vertices
+  * The most recent moves (one-hot)
+* **Liberties**
+  * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties of each vertex that belongs to the current player.
+  * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties a stone would have it is was played by the current player.
+  * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties of each vertex that belongs to the opponent.
+* **Additional features**
+  * If playing at each vertex violates the _super-ko_ rule
+  * If playing at each vertex is a successful ladder capture
+  * If playing at each vertex is a successful ladder escape
 
-Six planes are used to encode the number of liberties of our group has. The first plane indicates whether a group has exactly one liberty, the second plane whether the vertex has exactly two liberties, etc.
-</li>
-<li value="9">
-<b>Our liberties after move</b> (policy -36.4%, value -11.0%)
+If we store the six most recent moves, and up to six liberties for each thermometer encoding then we get a total of 32 input features. This is a nice number that is a multiple of four, as required by DP4A.
 
-This is a one move look-a-head to make the engine able to detect ladders. The number is encoded as six binary planes similar to <b>our liberties</b>.
-</li>
-<li value="15">
-<b>Our vertices</b> (policy -35.9%, value -11.0%)
+## Layers
 
-The vertices of the current, and the five previous board, that contains a stone of our colour.
-</li>
-<li value="21">
-<b>Opponent liberties</b> (policy -18.3%, value -9.8%)
-</li>
-<li value="27">
-<b>Opponent vertices</b> (policy -24.5%, value -9.1%)
-</li>
-<li value="33">
-<b>Is ladder capture</b> (policy -0.0%, value -0.0%)
+The overall architecture is mostly the same as the one used by DeepMind in their [AlphaZero article](https://deepmind.com/blog/alphago-zero-learning-scratch/), except each residual block has additional layers that takes care of dilation and global properties. The network is also rather shallow comparatively to allow for faster computations (since we have a lot of additional dilations and global properties):
 
-Whether playing at each vertex captures the stone it gives atari to in a ladder.
-</li>
-<li value="34">
-<b>Is ladder escape</b> (policy +0.1%, value +0.1%)
-
-Whether playing at each vertex creates a broken ladder.
-</li>
-<li value="35">
-<b>Is point only reachable from our vertices</b> (policy -0.0%, value +0.1%)
-
-Whether each vertex belongs to the us according to the TT-rules.
-</li>
-<li value="36">
-<b>Is point only reachable from opponent vertices</b> (policy -0.3%, value -0.3%)
-
-Whether each vertex belongs to the opponent according to the TT-rules.
-</li>
-</ol>
-
-As an additional test, removing all historic planes from the input reduce the accuracy of the policy head by 30.8% and the value head by 11.0%.
+```
+input
+  │
+  C₀
+  ├───┬───┬───┐
+  │   │   │   │
+  R₀  Rₘ  Rₙ  Rₚ───┐
+  │   │   │   │    │
+  │   │   │  max  avg
+  ├───┴───┴───┴────┘
+  Rₜ
+  │
+ ... ──────┐
+  │        │
+  Cₚ       Cₓ
+  │        │
+ ...      ...    
+  │        │
+policy   value
+```
