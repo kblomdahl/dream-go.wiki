@@ -29,20 +29,24 @@ If we store the six most recent moves, and up to six liberties for each thermome
 
 ## Layers
 
-The overall architecture is mostly the same as the one used by DeepMind in their [AlphaZero article](https://deepmind.com/blog/alphago-zero-learning-scratch/), except each residual block has additional layers that takes care of dilation and global properties. The network is also rather shallow comparatively to allow for faster computations (since we have a lot of additional dilations and global properties):
+The overall architecture is mostly the same as the one used by DeepMind in their [AlphaZero article](https://deepmind.com/blog/alphago-zero-learning-scratch/), with some inspiration from [SqueezeNet](https://arxiv.org/abs/1602.07360) to improve performance. The main differences are:
+
+- Fewer residual blocks than in the original DeepMind architecture. This helps with performance.
+- Dilations are used in each residual block, this helps the network detect large scale dragons.
 
 ```
 input
   │
   C₀
-  ├───┬───┬───┐         ⌇
-  │   │   │   │         ⌇
-  R₀  Rₘ  Rₙ  Rₚ───┐    ⌇
-  │   │   │   │    │    ⌇  These layers are what is called a "residual block"
-  │   │   │  max  avg   ⌇  They are repeated nine times, or 40 times as in AlphaZero.
-  ├───┴───┴───┴────┘    ⌇
-  Rₜ                    ⌇
-  │                     ⌇
+  ├───┬───┐   ⌇
+  │   │   Sₘ  ⌇
+  │   │   │   ⌇
+  │   S₀  Dₘ  ⌇
+  │   │   │   ⌇  These layers are what is called a "residual block"
+  │   E₀  Eₘ  ⌇  They are repeated nine times, or 40 times as in AlphaZero.
+  ├───┴───┘   ⌇
+  +           ⌇
+  │
  ... ──────┐
   │        │
   Cₚ       Cₓ
