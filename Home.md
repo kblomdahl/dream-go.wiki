@@ -25,7 +25,18 @@ I suggest the following input features:
   * If playing at each vertex is a successful ladder capture
   * If playing at each vertex is a successful ladder escape
 
-If we store the six most recent moves, and up to six liberties for each thermometer encoding then we get a total of 32 input features. This is a nice number that is a multiple of four, as required by DP4A.
+If we store the six most recent moves, and up to six liberties for each thermometer encoding then we get a total of 32 input features. This is a nice number that is a multiple of four, as required by DP4A, and eight, as required by TC.
+
+### Data augmentation
+
+During training we perform two independent augmentations for the data:
+
+- _Symmetry_, for each training example a random symmetry is picked and applied to the example (and answer).
+- _History Erasure_, each training example has a chance to get its history features erased or shuffled:
+  - 10% change to get its history features erased.
+  - 5% chance to get its history features shuffled.
+
+This totals up to a **24x** data augmentation.
 
 ## Layers
 
@@ -33,6 +44,8 @@ The overall architecture is mostly the same as the one used by DeepMind in their
 
 - Fewer residual blocks than in the original DeepMind architecture. This helps with performance.
 - Dilations are used in each residual block, this helps the network detect large scale dragons.
+
+This architecture has been summarised in Figure 1 (see below):
 
 ```
 input
@@ -55,3 +68,9 @@ input
   │        │
 policy   value
 ```
+
+- `S₀` is a squeeze layer of 3x3 convolutions that reduce the dimensionality of the image.
+- `E₀` is an expand layer of 3x3 convolutions that increase the dimensionality of the image.
+- `Sₘ` is a squeeze layer of 1x1 convolutions that reduce the dimensionality of the image.
+- `Dₘ` is a layer of 3x3 dilated convolutions.
+- `Eₘ` is an expand layer of 1x1 convolutions that increase the dimensionality of the image.
