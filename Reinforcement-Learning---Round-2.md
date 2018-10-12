@@ -15,23 +15,23 @@ The distributed training environment is setup on my local home network, with the
 
 ## Initial weights
 
-The initial weights were trained from human games over a total of 79,700 steps using a batch size of 1024. This gave a policy accuracy of 51.12% and a value accuracy of 68.46%. The weights fails most of the network sanity tests. This is expected since the human games contains very few examples of huge dead dragons (and ladders):
+The initial weights were trained from human games from FoxWQ over a total of 115,100 steps using a batch size of 512. This gave a policy accuracy of 51.46% and a value accuracy of 66.27%:
 
 ```
-     Running target/debug/deps/network_sanity-f960aed8fe82ec1b
+     Running target/debug/deps/network_sanity-dda8ac09dcf71d3c
 
 running 13 tests
-test ladder_1 ... ok
 test ladder_2 ... ok
+test ladder_1 ... ok
 test ladder_3 ... ok
-test dead_dragon_1 ... ok
-test dead_dragon_2 ... FAILED
-test dead_dragon_3 ... FAILED
-test dead_dragon_4 ... FAILED
 test seki_1 ... FAILED
-test seki_2 ... FAILED
+test seki_4 ... ok
 test seki_3 ... FAILED
-test seki_4 ... FAILED
+test seki_2 ... ok
+test bent_four_1 ... ok
 test end_1 ... FAILED
-test bent_four_1 ... FAILED
+test dead_dragon_4 ... ok
+test dead_dragon_1 ... ok
+test dead_dragon_2 ... ok
+test dead_dragon_3 ... ok
 ```
