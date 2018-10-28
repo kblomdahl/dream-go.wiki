@@ -38,13 +38,13 @@ During training we perform two independent augmentations for the data:
 
 This totals up to a **24x** data augmentation.
 
-### Adversarial networks
+### ~~Adversarial networks~~
 
-There are some features of the game that we do not want the network to discover, as they represent bias in the training data. These properties include:
+~~There are some features of the game that we do not want the network to discover, as they represent bias in the training data. These properties include:~~
 
-1. Whether the current player is black, or white based on the win rate.
+1. ~~Whether the current player is black, or white based on the win rate.~~
 
-We add an adversarial network in order to avoid the network learning these properties. The training procedure is roughly the following [[1]](https://papers.nips.cc/paper/6699-learning-to-pivot-with-adversarial-networks):
+~~We add an adversarial network in order to avoid the network learning these properties. The training procedure is roughly the following [[1]](https://papers.nips.cc/paper/6699-learning-to-pivot-with-adversarial-networks):~~
 
-- **3x** We train the adversarial network to minimise the loss where the network can accurately predict the given properties.
-- **1x** We train the main network to minimise its loss, and maximise the loss where the network can accurately predict the given properties.
+- ~~**3x** We train the adversarial network to minimise the loss where the network can accurately predict the given properties.~~
+- ~~**1x** We train the main network to minimise its loss, and maximise the loss where the network can accurately predict the given properties.~~
