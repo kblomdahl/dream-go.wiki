@@ -13,8 +13,6 @@ I suggest the following input features:
   * If the current player is white
   * If any move violates the super-ko rule
 * **Board state**
-  * Our vertices
-  * Opponent vertices
   * The most recent moves (one-hot)
 * **Liberties**
   * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties of each vertex that belongs to the current player.
@@ -25,7 +23,7 @@ I suggest the following input features:
   * If playing at each vertex is a successful ladder capture
   * If playing at each vertex is a successful ladder escape
 
-If we store the six most recent moves, and up to six liberties for each thermometer encoding then we get a total of 32 input features. This is a nice number that is a multiple of four, as required by DP4A, and eight, as required by TC.
+If we store the two most recent moves, and up to eight liberties for each thermometer encoding then we get a total of 32 input features. This is a nice number that is a multiple of four, as required by DP4A, and eight, as required by TC.
 
 ### Data augmentation
 
@@ -34,9 +32,8 @@ During training we perform two independent augmentations for the data:
 - _Symmetry_, for each training example a random symmetry is picked and applied to the example (and answer).
 - _History Erasure_, each training example has a chance to get its history features erased or shuffled:
   - 10% change to get its history features erased.
-  - 5% chance to get its history features shuffled.
 
-This totals up to a **24x** data augmentation.
+This totals up to a **16x** data augmentation.
 
 ### ~~Adversarial networks~~
 
