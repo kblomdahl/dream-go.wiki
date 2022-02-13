@@ -2,7 +2,7 @@ Welcome to the dream-go wiki!
 
 # Neural Network Architecture
 
-Since the neural network architecture suggested by DeepMind seems to have huge trouble identifying _Life & Death_ correctly, and seems to have a tendency to memorize sequences of play instead of generalizing. We suggest an alternative set of input features that seeks to include more domain information, and helps to solve some of these problems.
+Since the neural network architecture suggested by DeepMind seems to have huge trouble identifying _Life & Death_ correctly, and seems to have a tendency to memorize sequences of play instead of generalizing. We suggest an alternative set of input features that seeks to include more domain information, and helps to solve some of these problems. Some of these features are inspired by the [KataGo](https://github.com/lightvector/KataGo/blob/master/cpp/neuralnet/nninputs.cpp#L2131) features, but with our own spin.
 
 ## Input features
 
@@ -11,19 +11,31 @@ I suggest the following input features:
 * **Global properties**
   * If the current player is black
   * If the current player is white
-  * If any move violates the super-ko rule
-* **Board state**
+  * Komi (-1 to +1 with 7.5 representing the maximum recognized komi)
+* **History**
   * The most recent moves (one-hot)
-* **Liberties**
-  * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties of each vertex that belongs to the current player.
-  * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties a stone would have it is was played by the current player.
-  * [Thermometer encoding](https://openreview.net/forum?id=S18Su--CW) of the number of liberties of each vertex that belongs to the opponent.
-* **Additional features**
-  * If playing at each vertex violates the _super-ko_ rule
-  * If playing at each vertex is a successful ladder capture
-  * If playing at each vertex is a successful ladder escape
+  * The second most recent moves (one-hot)
+* **Vertex properties**
+  * Is corner (vertex has max **2** liberties)
+  * Is edge (vertex has max **3** liberties)
+  * Is middle (vertex has max **4** liberties)
+* **Player**
+  * Is ladder capture if played
+  * Is ladder escape if played
+  * Is valid move
+  * Is eye (according to rules about unconditional survivability)
+* **Player liberties**
+  * Stone has at least **n** liberties.
+  * Stone would have at least **n* liberties if played.
+* **Opponent**
+  * Is ladder capture if played
+  * Is ladder escape if played
+  * Is valid move
+  * Is eye (according to rules about unconditional survivability)
+* **Opponent liberties**
+  * Stone has at least **n** liberties.
+  * Stone would have at least **n* liberties if played.
 
-If we store the two most recent moves, and up to eight liberties for each thermometer encoding then we get a total of 32 input features. This is a nice number that is a multiple of four as required by DP4A, and eight as required by TC.
 
 ### Data augmentation
 
