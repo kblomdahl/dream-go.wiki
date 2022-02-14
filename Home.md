@@ -34,8 +34,7 @@ I suggest the following input features:
   * Is eye (according to rules about unconditional survivability)
 * **Opponent liberties**
   * Stone has at least **n** liberties.
-  * Stone would have at least **n* liberties if played.
-
+  * Stone would have at least **n** liberties if played.
 
 ### Data augmentation
 
