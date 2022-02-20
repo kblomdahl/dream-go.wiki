@@ -12,29 +12,19 @@ I suggest the following input features:
   * If the current player is black
   * If the current player is white
   * Komi (-1 to +1 with 7.5 representing the maximum recognized komi)
-* **History**
-  * The most recent moves (one-hot)
-  * The second most recent moves (one-hot)
 * **Vertex properties**
   * Is corner (vertex has max **2** liberties)
   * Is edge (vertex has max **3** liberties)
   * Is middle (vertex has max **4** liberties)
-* **Player**
-  * Is ladder capture if played
-  * Is ladder escape if played
-  * Is valid move
-  * Is eye (according to rules about unconditional survivability)
-* **Player liberties**
-  * Stone has at least **n** liberties.
-  * Stone would have at least **n* liberties if played.
-* **Opponent**
-  * Is ladder capture if played
-  * Is ladder escape if played
-  * Is valid move
-  * Is eye (according to rules about unconditional survivability)
-* **Opponent liberties**
-  * Stone has at least **n** liberties.
-  * Stone would have at least **n** liberties if played.
+* **History** (Last 8 moves)
+  * **Player**
+    * Is ladder capture if played
+    * Is ladder escape if played
+    * Is filled
+  * **Opponent**
+    * Is ladder capture if played
+    * Is ladder escape if played
+    * Is filled
 
 ### Data augmentation
 
