@@ -25,6 +25,9 @@ I suggest the following input features:
     * Is ladder capture if played
     * Is ladder escape if played
     * Is filled
+  * Liberties
+    * Has 2 liberties
+    * Has 3 liberties
 
 ### Data augmentation
 
